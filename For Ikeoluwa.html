@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!-- layout: centred letter under a lantern sky: greeting, countdown, five lights to tap, sign-off -->
+<title>For Ikeoluwa</title>
+<meta name="claude:search" content="A New Year 2027 greeting page for Ikeoluwa. It has a night sky, a countdown to midnight in Lagos, five lights to tap that each reveal a message, and fireworks. A romantic digital card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Mulish:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#111a3a;--deep:#080c1f;--ink:#f7efe2;--soft:#b9bddb;--gold:#ffc766;--rose:#ff8fa3;
+--display:'Fraunces',Georgia,serif;--body:'Mulish',system-ui,sans-serif}
+body{background:var(--deep);color:var(--ink);font:17px/1.7 var(--body);min-height:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:36rem;margin:0 auto;text-align:center;padding-block:56px 64px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1{font:600 clamp(3rem,15vw,5.6rem)/1 var(--display);margin:8px 0 16px;color:var(--gold);overflow-wrap:anywhere}
+h2{font:400 italic 1.7rem/1.3 var(--display);margin:0 0 12px;color:var(--rose)}
+p{margin:0 0 16px;text-wrap:pretty}
+.hello{font:italic 1.25rem var(--display);color:var(--soft);margin:0}
+.count{display:flex;justify-content:center;gap:28px;font-variant-numeric:tabular-nums}
+.count b{display:block;font:600 2.4rem/1.1 var(--display)}
+.count span,.small{font-size:.85rem;color:var(--soft)}
+.lights{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+button{cursor:pointer;font-family:var(--body);color:var(--ink)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.light{width:52px;height:64px;border-radius:50% 50% 42% 42%;border:1px solid var(--gold);background:var(--sky);font-size:1rem;transition:.4s}
+.light[aria-pressed="true"]{background:var(--gold);color:var(--deep);box-shadow:0 0 34px var(--gold);transform:translateY(-8px)}
+#reason{min-height:7em;font:400 1.25rem/1.6 var(--display)}
+.big{background:var(--rose);color:var(--deep);border:0;border-radius:99px;padding:15px 30px;font-weight:700;font-size:1rem}
+.sign{font:italic 1.6rem var(--display);color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <p class="hello">Ẹ kú ọdún tuntun, my darling</p>
+    <h1>Ikeoluwa</h1>
+    <p>Happy New Year. Before the sky gets loud with fireworks, I wanted one quiet corner of it to belong to you.</p>
+  </header>
+
+  <section aria-live="off">
+    <h2 id="countTitle">Until 2027 finds us</h2>
+    <div class="count" id="count">
+      <div><b id="h">--</b><span>hours</span></div>
+      <div><b id="m">--</b><span>minutes</span></div>
+      <div><b id="s">--</b><span>seconds</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What your name already knew</h2>
+    <p>Ikeoluwa. God's tender care. Whoever named you was either a prophet or simply paying attention, because we have never shared the same room, and still your voice makes me feel looked after. Hours on the phone with you pass like minutes, and no distance has managed to keep your care from reaching me.</p>
+  </section>
+
+  <section>
+    <h2>Five lights, five truths</h2>
+    <p class="small">Tap each lantern.</p>
+    <div class="lights" id="lights"></div>
+    <p id="reason" aria-live="polite">Each one holds something I want you to carry into the new year.</p>
+  </section>
+
+  <section>
+    <h2>My wish for your 2027</h2>
+    <p>May your mornings be gentle and your news be good. May every door you knock on already be half open. May you laugh until you forget what you were worried about.</p>
+    <p>And if the year ever grows heavy, may you never have to carry it alone. I am only a phone call away, and I will stay on the line as long as you need.</p>
+    <p>You are not just someone I thought of at New Year. You are someone who makes me look forward to one.</p>
+    <p class="sign">With all my love,<br>Okorie</p>
+    <button class="big" id="boom">Light up her sky</button>
+  </section>
+</main>
+<script>
+const truths=[
+"You are the calm in my noisiest days. The world can be buffering, and you still load joy.",
+"Your voice does what NEPA cannot promise: it brings light and keeps it on.",
+"You make ordinary moments feel like they were saved for something special.",
+"I love your heart, the part of you that no photograph has ever managed to capture properly.",
+"If I could restart this year, I would change many things, but never the part where I get to love you."
+];
+const box=document.getElementById('lights'),reason=document.getElementById('reason');
+truths.forEach((t,i)=>{const b=document.createElement('button');b.className='light';b.textContent=i+1;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Lantern '+(i+1));
+b.onclick=()=>{b.setAttribute('aria-pressed','true');reason.textContent=t;burst(innerWidth/2,innerHeight*.3,24)};box.appendChild(b)});
+
+const c=document.getElementById('sky'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let stars=[],sparks=[];
+function size(){c.width=innerWidth;c.height=innerHeight;stars=Array.from({length:110},()=>[Math.random()*c.width,Math.random()*c.height,Math.random()*1.5+.3,Math.random()*6])}
+addEventListener('resize',size);size();
+function burst(px,py,n){if(calm)return;const col=['#ffc766','#ff8fa3','#f7efe2','#8fd3ff'][Math.random()*4|0];
+for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=1.5+Math.random()*2.5;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col})}}
+function draw(t){x.clearRect(0,0,c.width,c.height);x.fillStyle='#f7efe2';
+for(const s of stars){x.globalAlpha=calm?.5:.25+.4*Math.abs(Math.sin(t/1200+s[3]));x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()}
+sparks=sparks.filter(p=>p.l>0);
+for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
+x.globalAlpha=1;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+function show(){for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*innerWidth,innerHeight*(.1+Math.random()*.5),48),i*380)}
+document.getElementById('boom').onclick=show;
+
+const midnight=new Date('2027-01-01T00:00:00+01:00').getTime();let waited=false;
+function tick(){const left=midnight-Date.now();
+if(left<=0){document.getElementById('count').hidden=true;document.getElementById('countTitle').textContent='2027 is here. Happy New Year, my love.';if(waited)show();clearInterval(timer);return}
+waited=true;const s=Math.floor(left/1000),pad=n=>String(n).padStart(2,'0');
+document.getElementById('h').textContent=pad(s/3600|0);document.getElementById('m').textContent=pad((s/60|0)%60);document.getElementById('s').textContent=pad(s%60)}
+const timer=setInterval(tick,1000);tick();
+</script>
+
+</body></html>
